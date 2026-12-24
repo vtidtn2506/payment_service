@@ -1,6 +1,20 @@
+server:
+  port: ${SERVER_PORT:8087}
+
 spring:
   application:
-    name: payment_service
+    name: payment-service
+  profiles:
+    active: ${ACTIVE_PROFILE:dev}
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      # Schema is owned by the migration project (Liquibase, v1.0.4: payment.payment)
+      ddl-auto: none
+    show-sql: true
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:
@@ -11,11 +25,6 @@ spring:
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-
-
-
-
-
 
 eureka:
   client:
