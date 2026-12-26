@@ -19,7 +19,10 @@ spring:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # JSON (consumers read it as a String and parse it with ObjectMapper)
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.add.type.headers: false
     consumer:
       group-id: payment-service
       auto-offset-reset: earliest
@@ -33,3 +36,7 @@ eureka:
   instance:
     # Register the IP instead of the machine hostname (the hostname may not resolve from other services)
     prefer-ip-address: true
+
+payment:
+  # Simulated payment gateway: a payment above this amount is declined (payment-fail)
+  max-amount: ${PAYMENT_MAX_AMOUNT:50000000}
